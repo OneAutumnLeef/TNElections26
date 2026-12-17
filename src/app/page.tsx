@@ -7,6 +7,7 @@ import { AllianceStream } from "@/components/charts/AllianceStream";
 import { KpiStack } from "@/components/modules/KpiStack";
 import { AllianceLeaderboard } from "@/components/modules/AllianceLeaderboard";
 import { InsightStrip } from "@/components/modules/InsightStrip";
+import { ByElectionNote } from "@/components/modules/ByElection";
 import { api } from "@/lib/path";
 
 export default function Home() {
@@ -33,7 +34,7 @@ export default function Home() {
                   Tamil Nadu 2026
                 </h1>
                 <p className="text-xs text-(--text-muted)">
-                  Live results · Legislative Assembly · 234 constituencies
+                  General election results · Legislative Assembly · 234 constituencies
                 </p>
               </div>
               <div className="hidden text-right text-[10px] uppercase tracking-widest text-(--text-subtle) sm:block">
@@ -45,6 +46,8 @@ export default function Home() {
         </div>
         <KpiStack results={data} />
       </section>
+
+      <ByElectionNote />
 
       {/* Alliance leaderboard */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">

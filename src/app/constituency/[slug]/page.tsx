@@ -11,6 +11,8 @@ import { ALLIANCE_BY_ID } from "@/data/alliances";
 import { AllianceTag } from "@/components/data-display/AllianceTag";
 import { ChevronLeft, ChevronRight, Trophy, Activity, Users } from "lucide-react";
 import { api } from "@/lib/path";
+import { BY_ELECTION_BY_AC } from "@/data/by-elections";
+import { ByElectionCard } from "@/components/modules/ByElection";
 
 type EciCandidate = { name: string; party: string; status: "won" | "leading" | "trailing" | "counting"; votes: number; margin: number };
 type AcLive = {
@@ -32,6 +34,7 @@ export default function ConstituencyPage({ params }: { params: Promise<{ slug: s
 
   const { data: live } = useSWR<AcLive>(api(`/api/constituency/${c.id}`), { refreshInterval: 60_000 });
   const result = live;
+  const byElection = BY_ELECTION_BY_AC[c.id];
   const candidates = live?.candidates ?? [];
   const totalVotes = live?.totalVotes ?? 0;
 
@@ -91,7 +94,7 @@ export default function ConstituencyPage({ params }: { params: Promise<{ slug: s
 
           {result?.leader && (
             <div className="space-y-1">
-              <div className="text-[10px] uppercase tracking-widest text-(--text-subtle)">Now leading</div>
+              <div className="text-[10px] uppercase tracking-widest text-(--text-subtle)">{result.leader.status === "won" ? "Won in May 2026" : "Now leading"}</div>
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl font-semibold tabular" style={{ color: winnerColor }}>
                   {result.leader.party}
@@ -114,6 +117,12 @@ export default function ConstituencyPage({ params }: { params: Promise<{ slug: s
           )}
         </div>
       </header>
+
+      {byElection && <ByElectionCard result={byElection} />}
+
+      {byElection && (
+        <h2 className="pt-3 text-base font-semibold">General election, May 2026</h2>
+      )}
 
       {/* Stats row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

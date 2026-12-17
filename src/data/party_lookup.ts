@@ -22,6 +22,12 @@ const RAW: Record<string, string> = {
   "TAMIZHAGA VAAZHVURIMAI KATCHI": "TAVK",
   "PUTHIYA TAMILAGAM": "PT",
   "INDEPENDENT": "IND",
+  "COMMUNIST PARTY OF INDIA (MARXIST-LENINIST) (LIBERATION)": "CPI(ML)(L)",
+  "COMMUNIST PARTY OF INDIA (MARXIST-LENINIST) RED STAR": "CPI(ML) Red Star",
+  "SOCIALIST UNITY CENTRE OF INDIA (COMMUNIST)": "SUCI(C)",
+  "REPUBLICAN PARTY OF INDIA": "RPI",
+  "RASHTRIYA SAMAJ DAL (R)": "RSD(R)",
+  "PERIYAR AMBEDKAR MUNNETRA KAZHAGAM (PAMK)": "PAMK",
   "NONE OF THE ABOVE": "NOTA",
 };
 
@@ -44,6 +50,9 @@ export function normalizePartyName(raw: string): string {
   if (ECI_SHORT_ALIASES[upper]) return ECI_SHORT_ALIASES[upper];
   // Already a short code? (≤ 8 chars, all letters/parens)
   if (upper.length <= 8 && /^[A-Z()]+$/.test(upper)) return upper;
-  // Fall back to first 4 letters as a heuristic short code
-  return upper.split(/\s+/).map((w) => w[0]).join("").slice(0, 6);
+  // Republican Party of India has several factions, written in brackets
+  if (upper.startsWith("REPUBLICAN PARTY OF INDIA")) return "RPI";
+  // Fall back to initials, leaving out anything in brackets
+  const words = upper.replace(/\([^)]*\)/g, " ").split(/\s+/).filter(Boolean);
+  return words.map((w) => w[0]).join("").slice(0, 6);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { BY_ELECTION_BY_AC } from "@/data/by-elections";
 import useSWR from "swr";
 import type { LiveResults } from "@/data/types";
 import { CONSTITUENCIES, CONSTITUENCY_BY_ID, constituencySlug } from "@/data/constituencies";
@@ -185,6 +186,11 @@ export default function MapPage() {
                       {hoverResult.roundsCompleted} / {hoverResult.roundsTotal}
                     </div>
                   </div>
+                  {BY_ELECTION_BY_AC[hoverConst.id] && (
+                    <p className="text-xs text-(--text-muted)">
+                      May 2026 result. {BY_ELECTION_BY_AC[hoverConst.id].candidates[0].party} won the by-election in October 2026.
+                    </p>
+                  )}
                   <div className="flex items-center gap-1.5 pt-1 text-[10px]">
                     <span className="text-(--text-subtle)">Previous:</span>
                     <span className="rounded bg-(--bg-overlay) px-1.5 py-0.5 text-(--text-muted)">{hoverConst.prevWinner}</span>
